@@ -26,8 +26,13 @@ func main() {
 	futureValue := investmentAmount * math.Pow(1+interestRate/100, years)
 	futureRealValue := futureValue / math.Pow(1+inflationRate/100, years)
 
-	fmt.Println("Future Value of Investment: ", futureValue)
-	fmt.Println("Future value after taking inflation into account: ", futureRealValue)
+	formattedFV := fmt.Sprintf("Future value of investment: %.2f \n", futureValue)
+	formattedFRV := fmt.Sprintf("Future value after taking inflation into account: %.2f", futureRealValue)
+
+	// fmt.Println("Future Value of Investment: ", futureValue)
+	// fmt.Println("Future value after taking inflation into account: ", futureRealValue)
+	fmt.Print(formattedFV)
+	fmt.Print(formattedFRV)
 
 	time.Sleep(100 * time.Second)
 }

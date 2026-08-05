@@ -22,9 +22,13 @@ func main() {
 	earningsBeforeTax := revenue - expenses
 	earningsAfterTax := earningsBeforeTax * (1 - taxRate/100)
 
-	fmt.Println("Earnings before tax: ", earningsBeforeTax)
-	fmt.Println("Earnings after tax: ", earningsAfterTax)
-	fmt.Println("EBT / profit: ", earningsBeforeTax/earningsAfterTax)
+	// fmt.Println("Earnings before tax: ", earningsBeforeTax)
+	// fmt.Println("Earnings after tax: ", earningsAfterTax)
+	// fmt.Println("EBT / profit: ", earningsBeforeTax/earningsAfterTax)
+
+	fmt.Printf(`Earnings before tax: %.2f
+Earnings after tax: %.2f
+EBT/profit: %.1f`, earningsBeforeTax, earningsAfterTax, earningsBeforeTax/earningsAfterTax)
 
 	time.Sleep(100 * time.Second)
 }
