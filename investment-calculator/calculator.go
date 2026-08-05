@@ -36,10 +36,12 @@ func main() {
 	time.Sleep(100 * time.Second)
 }
 
-func calculateFutureValues(investmentAmount, interestRate, years float64) (float64, float64) {
+// The return variables can be defined in the function signature, in that case we can simply type the return statement
+func calculateFutureValues(investmentAmount, interestRate, years float64) (fv, rfv float64) {
 
-	fv := investmentAmount * math.Pow(1+interestRate/100, years)
-	rfv := fv / math.Pow(1+inflationRate/100, years)
+	fv = investmentAmount * math.Pow(1+interestRate/100, years)
+	rfv = fv / math.Pow(1+inflationRate/100, years)
 
-	return fv, rfv
+	// return fv, rfv
+	return
 }
