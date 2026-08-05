@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"math"
+	"time"
 )
 
 func main() {
@@ -10,6 +11,8 @@ func main() {
 	// To take inflation rate into account
 	const inflationRate = 8.2
 	var investmentAmount, interestRate, years float64
+
+	fmt.Println("A not-so-fancy investment calculator for your daily needs 💵")
 
 	fmt.Print("Enter investment amount: ")
 	fmt.Scan(&investmentAmount)
@@ -25,4 +28,6 @@ func main() {
 
 	fmt.Println("Future Value of Investment: ", futureValue)
 	fmt.Println("Future value after taking inflation into account: ", futureRealValue)
+
+	time.Sleep(100 * time.Second)
 }
