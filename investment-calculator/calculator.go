@@ -6,10 +6,10 @@ import (
 	"time"
 )
 
+const inflationRate = 1.4
+
 func main() {
 
-	// To take inflation rate into account
-	const inflationRate = 8.2
 	var investmentAmount, interestRate, years float64
 
 	fmt.Println("A not-so-fancy investment calculator for your daily needs 💵")
@@ -23,11 +23,25 @@ func main() {
 	fmt.Print("Enter how long (in years) you will keep your money invested: ")
 	fmt.Scan(&years)
 
-	futureValue := investmentAmount * math.Pow(1+interestRate/100, years)
-	futureRealValue := futureValue / math.Pow(1+inflationRate/100, years)
+	futureValue, futureRealValue := calculateFutureValues(investmentAmount, interestRate, years)
 
-	fmt.Println("Future Value of Investment: ", futureValue)
-	fmt.Println("Future value after taking inflation into account: ", futureRealValue)
+	formattedFV := fmt.Sprintf("Future value of investment: %.2f \n", futureValue)
+	formattedFRV := fmt.Sprintf("Future value after taking inflation into account: %.2f", futureRealValue)
+
+	// fmt.Println("Future Value of Investment: ", futureValue)
+	// fmt.Println("Future value after taking inflation into account: ", futureRealValue)
+	fmt.Print(formattedFV)
+	fmt.Print(formattedFRV)
 
 	time.Sleep(100 * time.Second)
+}
+
+// The return variables can be defined in the function signature, in that case we can simply type the return statement
+func calculateFutureValues(investmentAmount, interestRate, years float64) (fv, rfv float64) {
+
+	fv = investmentAmount * math.Pow(1+interestRate/100, years)
+	rfv = fv / math.Pow(1+inflationRate/100, years)
+
+	// return fv, rfv
+	return
 }
