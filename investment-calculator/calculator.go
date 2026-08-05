@@ -1,0 +1,33 @@
+package main
+
+import (
+	"fmt"
+	"math"
+	"time"
+)
+
+func main() {
+
+	// To take inflation rate into account
+	const inflationRate = 8.2
+	var investmentAmount, interestRate, years float64
+
+	fmt.Println("A not-so-fancy investment calculator for your daily needs 💵")
+
+	fmt.Print("Enter investment amount: ")
+	fmt.Scan(&investmentAmount)
+
+	fmt.Print("Enter interest rate: ")
+	fmt.Scan(&interestRate)
+
+	fmt.Print("Enter how long (in years) you will keep your money invested: ")
+	fmt.Scan(&years)
+
+	futureValue := investmentAmount * math.Pow(1+interestRate/100, years)
+	futureRealValue := futureValue / math.Pow(1+inflationRate/100, years)
+
+	fmt.Println("Future Value of Investment: ", futureValue)
+	fmt.Println("Future value after taking inflation into account: ", futureRealValue)
+
+	time.Sleep(100 * time.Second)
+}
