@@ -17,8 +17,7 @@ func main() {
 1) Check balance
 2) Deposit money
 3) Withdraw money
-4) Exit
-5) Exit (but in a loopy way)`)
+4) Exit`)
 
 		var choice int
 		fmt.Print("Enter choice: ")
@@ -37,6 +36,7 @@ func main() {
 			}
 			accountBalance += depositAmount
 			fmt.Printf("Successfully deposited %.2f \n", depositAmount)
+			writeBalanceToTextFile(accountBalance)
 		case 3:
 			var withdrawalAmount float64
 			fmt.Print("How much would you like to withdraw? ")
@@ -47,6 +47,7 @@ func main() {
 			}
 			accountBalance -= withdrawalAmount
 			fmt.Printf("Successfuly withdrawn %.2f \n", withdrawalAmount)
+			writeBalanceToTextFile(accountBalance)
 		default:
 			fmt.Println("Thanks for choosing to bank with us! Exiting application...")
 			os.Exit(0)
@@ -68,4 +69,9 @@ func checkIfWithdrawalGreaterThanBalance(amount float64) (isGreater bool) {
 		return true
 	}
 	return false
+}
+
+func writeBalanceToTextFile(balance float64) {
+	balanceAsText := fmt.Sprint("Account balance: ", accountBalance)
+	os.WriteFile("balance.txt", []byte(balanceAsText), 0644)
 }
