@@ -58,7 +58,6 @@ func main() {
 			break
 		}
 	}
-
 }
 
 func checkIfNegativeMonetaryValueIsPassed(amount float64) (isNegative bool) {
