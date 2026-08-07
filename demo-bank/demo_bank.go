@@ -10,43 +10,55 @@ var accountBalance float64 = 1000
 func main() {
 
 	fmt.Println("Welcome to the Bank of GO 🏦")
-	fmt.Println(`How may we help you?
+
+	for {
+		fmt.Println(`How may we help you?
 
 1) Check balance
 2) Deposit money
 3) Withdraw money
-4) Exit`)
+4) Exit
+5) Exit (but in a loopy way)`)
 
-	var choice int
-	fmt.Print("Enter choice: ")
-	fmt.Scan(&choice)
+		var choice int
+		fmt.Print("Enter choice: ")
+		fmt.Scan(&choice)
 
-	if choice == 1 {
-		fmt.Printf("Your balance is: %.2f", accountBalance)
-	} else if choice == 2 {
-		var depositAmount float64
-		fmt.Print("How much would you like to deposit? ")
-		fmt.Scan(&depositAmount)
+		switch choice {
+		case 1:
+			fmt.Printf("Your balance is: %.2f \n", accountBalance)
+		case 2:
+			var depositAmount float64
+			fmt.Print("How much would you like to deposit? ")
+			fmt.Scan(&depositAmount)
 
-		if !checkIfNegativeMonetaryValueIsPassed(depositAmount) {
+			if checkIfNegativeMonetaryValueIsPassed(depositAmount) {
+				continue
+			}
 			accountBalance += depositAmount
-			fmt.Printf("Successfully deposited %.2f", depositAmount)
-		}
+			fmt.Printf("Successfully deposited %.2f \n", depositAmount)
+		case 3:
+			var withdrawalAmount float64
+			fmt.Print("How much would you like to withdraw? ")
+			fmt.Scan(&withdrawalAmount)
 
-	} else if choice == 3 {
-		var withdrawalAmount float64
-		fmt.Print("How much would you like to withdraw? ")
-		fmt.Scan(&withdrawalAmount)
-
-		if !checkIfNegativeMonetaryValueIsPassed(withdrawalAmount) && !checkIfWithdrawalGreaterThanBalance(withdrawalAmount) {
+			if checkIfNegativeMonetaryValueIsPassed(withdrawalAmount) || checkIfWithdrawalGreaterThanBalance(withdrawalAmount) {
+				continue
+			}
 			accountBalance -= withdrawalAmount
-			fmt.Printf("Successfuly withdrawn %.2f", withdrawalAmount)
+			fmt.Printf("Successfuly withdrawn %.2f \n", withdrawalAmount)
+		default:
+			return
 		}
-
-	} else {
-		fmt.Println("Exiting application...")
-		os.Exit(0)
+		if choice == 4 {
+			fmt.Println("Thanks for choosing to bank with us! Exiting application...")
+			os.Exit(0)
+		} else {
+			fmt.Println("Exiting the loopy way...")
+			break
+		}
 	}
+
 }
 
 func checkIfNegativeMonetaryValueIsPassed(amount float64) (isNegative bool) {
