@@ -1,11 +1,13 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
+	"strconv"
 )
 
-var accountBalance float64 = 1000
+const accountBalanceFile = "balance.txt"
 
 func main() {
 
@@ -22,6 +24,12 @@ func main() {
 		var choice int
 		fmt.Print("Enter choice: ")
 		fmt.Scan(&choice)
+
+		accountBalance, err := readBalanceFromATextFile()
+		if err != nil {
+			fmt.Print("ERROR: ", err)
+			fmt.Println("--------------")
+		}
 
 		switch choice {
 		case 1:
@@ -42,7 +50,7 @@ func main() {
 			fmt.Print("How much would you like to withdraw? ")
 			fmt.Scan(&withdrawalAmount)
 
-			if checkIfNegativeMonetaryValueIsPassed(withdrawalAmount) || checkIfWithdrawalGreaterThanBalance(withdrawalAmount) {
+			if checkIfNegativeMonetaryValueIsPassed(withdrawalAmount) || checkIfWithdrawalGreaterThanBalance(withdrawalAmount, accountBalance) {
 				continue
 			}
 			accountBalance -= withdrawalAmount
@@ -63,8 +71,8 @@ func checkIfNegativeMonetaryValueIsPassed(amount float64) (isNegative bool) {
 	return false
 }
 
-func checkIfWithdrawalGreaterThanBalance(amount float64) (isGreater bool) {
-	if amount > accountBalance {
+func checkIfWithdrawalGreaterThanBalance(amount, balance float64) (isGreater bool) {
+	if amount > balance {
 		fmt.Println("You can't withdraw more than you have on your account dummy ☹️")
 		return true
 	}
@@ -72,6 +80,22 @@ func checkIfWithdrawalGreaterThanBalance(amount float64) (isGreater bool) {
 }
 
 func writeBalanceToTextFile(balance float64) {
-	balanceAsText := fmt.Sprint("Account balance: ", accountBalance)
+	balanceAsText := fmt.Sprint(balance)
 	os.WriteFile("balance.txt", []byte(balanceAsText), 0644)
+}
+
+func readBalanceFromATextFile() (float64, error) {
+	data, err := os.ReadFile(accountBalanceFile)
+
+	if err != nil {
+		return 1000, errors.New("Failed to fetch balance file!")
+	}
+	balanceAsAText := string(data)
+	balance, err := strconv.ParseFloat(balanceAsAText, 64)
+
+	if err != nil {
+		return 1000, errors.New("Failed to parse balance from file!")
+	}
+
+	return balance, nil
 }
