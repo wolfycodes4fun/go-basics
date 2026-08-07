@@ -1,11 +1,13 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
+	"strconv"
 )
 
-var accountBalance float64 = 1000
+const accountBalanceFile = "balance.txt"
 
 func main() {
 
@@ -17,12 +19,17 @@ func main() {
 1) Check balance
 2) Deposit money
 3) Withdraw money
-4) Exit
-5) Exit (but in a loopy way)`)
+4) Exit`)
 
 		var choice int
 		fmt.Print("Enter choice: ")
 		fmt.Scan(&choice)
+
+		accountBalance, err := readBalanceFromATextFile()
+		if err != nil {
+			fmt.Print("ERROR: ", err)
+			fmt.Println("--------------")
+		}
 
 		switch choice {
 		case 1:
@@ -37,16 +44,18 @@ func main() {
 			}
 			accountBalance += depositAmount
 			fmt.Printf("Successfully deposited %.2f \n", depositAmount)
+			writeBalanceToTextFile(accountBalance)
 		case 3:
 			var withdrawalAmount float64
 			fmt.Print("How much would you like to withdraw? ")
 			fmt.Scan(&withdrawalAmount)
 
-			if checkIfNegativeMonetaryValueIsPassed(withdrawalAmount) || checkIfWithdrawalGreaterThanBalance(withdrawalAmount) {
+			if checkIfNegativeMonetaryValueIsPassed(withdrawalAmount) || checkIfWithdrawalGreaterThanBalance(withdrawalAmount, accountBalance) {
 				continue
 			}
 			accountBalance -= withdrawalAmount
 			fmt.Printf("Successfuly withdrawn %.2f \n", withdrawalAmount)
+			writeBalanceToTextFile(accountBalance)
 		default:
 			fmt.Println("Thanks for choosing to bank with us! Exiting application...")
 			os.Exit(0)
@@ -62,10 +71,31 @@ func checkIfNegativeMonetaryValueIsPassed(amount float64) (isNegative bool) {
 	return false
 }
 
-func checkIfWithdrawalGreaterThanBalance(amount float64) (isGreater bool) {
-	if amount > accountBalance {
+func checkIfWithdrawalGreaterThanBalance(amount, balance float64) (isGreater bool) {
+	if amount > balance {
 		fmt.Println("You can't withdraw more than you have on your account dummy ☹️")
 		return true
 	}
 	return false
+}
+
+func writeBalanceToTextFile(balance float64) {
+	balanceAsText := fmt.Sprint(balance)
+	os.WriteFile("balance.txt", []byte(balanceAsText), 0644)
+}
+
+func readBalanceFromATextFile() (float64, error) {
+	data, err := os.ReadFile(accountBalanceFile)
+
+	if err != nil {
+		return 1000, errors.New("Failed to fetch balance file!")
+	}
+	balanceAsAText := string(data)
+	balance, err := strconv.ParseFloat(balanceAsAText, 64)
+
+	if err != nil {
+		return 1000, errors.New("Failed to parse balance from file!")
+	}
+
+	return balance, nil
 }
