@@ -48,14 +48,8 @@ func main() {
 			accountBalance -= withdrawalAmount
 			fmt.Printf("Successfuly withdrawn %.2f \n", withdrawalAmount)
 		default:
-			return
-		}
-		if choice == 4 {
 			fmt.Println("Thanks for choosing to bank with us! Exiting application...")
 			os.Exit(0)
-		} else {
-			fmt.Println("Exiting the loopy way...")
-			break
 		}
 	}
 }
