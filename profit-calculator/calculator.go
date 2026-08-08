@@ -24,9 +24,12 @@ func main() {
 	// fmt.Println("EBT / profit: ", earningsBeforeTax/earningsAfterTax)
 
 	writeFinalRevenueDataToFile(earningsBeforeTax, earningsAfterTax, ratio)
+
+	fmt.Println("-------------------------")
 	fmt.Printf(`Earnings before tax: %.2f
 Earnings after tax: %.2f
-EBT/profit: %.1f`, earningsBeforeTax, earningsAfterTax, ratio)
+EBT/profit: %.1f
+--------------------------`, earningsBeforeTax, earningsAfterTax, ratio)
 
 	time.Sleep(100 * time.Second)
 }
@@ -51,7 +54,7 @@ func calculateProfit(revenue, expenses, taxRate float64) (EBT, EAT, ratio float6
 
 func checkForNegativeValues(prompt string, value float64) {
 	if value <= 0 {
-		fmt.Printf("%v cannot be less than 0", prompt)
+		fmt.Printf("%v cannot be less than 0 \n", prompt)
 		os.Exit(1)
 	}
 }
@@ -59,9 +62,11 @@ func checkForNegativeValues(prompt string, value float64) {
 func writeFinalRevenueDataToFile(EBT, EAT, ratio float64) {
 	content := fmt.Sprintf(`Revenue for year 2026-2027 🪙
 
+--------------------------------
 Earnings before tax: %.2f
 Earnings after tax: %.2f
-Ratio EBT/EAT: %.2f`, EBT, EAT, ratio)
+Ratio EBT/EAT: %.2f
+--------------------------------`, EBT, EAT, ratio)
 
 	os.WriteFile(fileOfProfits, []byte(content), 0644)
 }

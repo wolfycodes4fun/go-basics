@@ -1,5 +1,7 @@
 Revenue for year 2026-2027 🪙
 
-Earnings before tax: 500.00
-Earnings after tax: 467.50
-Ratio EBT/EAT: 1.07
+--------------------------------
+Earnings before tax: -200.00
+Earnings after tax: -195.40
+Ratio EBT/EAT: 1.02
+--------------------------------
