@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"time"
@@ -39,7 +40,12 @@ func outputPrompt(prompt string) (userInput float64) {
 	fmt.Scan(&userInput)
 
 	// Program exits if invalid input is provided
-	checkForNegativeValues(prompt, userInput)
+	userInput, err := checkForNegativeValues(prompt, userInput)
+
+	if err != nil {
+		fmt.Println("ERROR: ", err)
+		os.Exit(1)
+	}
 
 	return
 }
@@ -52,11 +58,12 @@ func calculateProfit(revenue, expenses, taxRate float64) (EBT, EAT, ratio float6
 	return
 }
 
-func checkForNegativeValues(prompt string, value float64) {
-	if value <= 0 {
-		fmt.Printf("%v cannot be less than 0 \n", prompt)
-		os.Exit(1)
+func checkForNegativeValues(prompt string, userInput float64) (value float64, err error) {
+	if userInput <= 0 {
+		errorMessage := fmt.Sprintf("%v cannot be less than 0 \n", prompt)
+		return userInput, errors.New(errorMessage)
 	}
+	return value, err
 }
 
 func writeFinalRevenueDataToFile(EBT, EAT, ratio float64) {
