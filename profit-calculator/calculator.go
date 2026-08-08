@@ -2,17 +2,20 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"time"
 )
 
+const fileOfProfits = "profits.txt"
+
 func main() {
 
-	fmt.Println("Calculates your profits based on your income and more! 💰💰💰")
+	fmt.Print("Calculates your profits based on your income and more! 💰💰💰\n\n")
 	var revenue, expenses, taxRate float64
 
-	revenue = outputPrompt("Enter your revenue: ")
-	expenses = outputPrompt("Enter your expenses: ")
-	taxRate = outputPrompt("Enter tax rate(%) 🥲: ")
+	revenue = outputPrompt("Revenue: ")
+	expenses = outputPrompt("Expenses: ")
+	taxRate = outputPrompt("Tax rate(%): ")
 
 	earningsBeforeTax, earningsAfterTax, ratio := calculateProfit(revenue, expenses, taxRate)
 
@@ -20,6 +23,7 @@ func main() {
 	// fmt.Println("Earnings after tax: ", earningsAfterTax)
 	// fmt.Println("EBT / profit: ", earningsBeforeTax/earningsAfterTax)
 
+	writeFinalRevenueDataToFile(earningsBeforeTax, earningsAfterTax, ratio)
 	fmt.Printf(`Earnings before tax: %.2f
 Earnings after tax: %.2f
 EBT/profit: %.1f`, earningsBeforeTax, earningsAfterTax, ratio)
@@ -31,6 +35,9 @@ func outputPrompt(prompt string) (userInput float64) {
 	fmt.Print(prompt)
 	fmt.Scan(&userInput)
 
+	// Program exits if invalid input is provided
+	checkForNegativeValues(prompt, userInput)
+
 	return
 }
 
@@ -40,4 +47,21 @@ func calculateProfit(revenue, expenses, taxRate float64) (EBT, EAT, ratio float6
 	ratio = EBT / EAT
 
 	return
+}
+
+func checkForNegativeValues(prompt string, value float64) {
+	if value <= 0 {
+		fmt.Printf("%v cannot be less than 0", prompt)
+		os.Exit(1)
+	}
+}
+
+func writeFinalRevenueDataToFile(EBT, EAT, ratio float64) {
+	content := fmt.Sprintf(`Revenue for year 2026-2027 🪙
+
+Earnings before tax: %.2f
+Earnings after tax: %.2f
+Ratio EBT/EAT: %.2f`, EBT, EAT, ratio)
+
+	os.WriteFile(fileOfProfits, []byte(content), 0644)
 }
